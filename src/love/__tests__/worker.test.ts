@@ -2,7 +2,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 // @ts-expect-error plain JS worker
 import worker from "../../../worker/index.js";
 
-const env = { ALLOWED_ORIGIN: "https://lzadhito.github.io", CLIENT_ID: "cid", DB: undefined as unknown };
+const SITE = "https://blog.lzadhito.com";
+const env = { ALLOWED_ORIGINS: `${SITE}, https://lzadhito.github.io`, CLIENT_ID: "cid", DB: undefined as unknown };
 
 /** Minimal fake of the one D1 table love.js talks to, just enough to exercise its two queries. */
 function fakeDB() {
@@ -40,7 +41,7 @@ function fakeDB() {
 const req = (path: string, init: RequestInit & { origin?: string | null } = {}) =>
   new Request(`https://proxy.test${path}`, {
     method: init.method ?? "GET",
-    headers: { ...(init.origin === null ? {} : { Origin: init.origin ?? env.ALLOWED_ORIGIN }) },
+    headers: { ...(init.origin === null ? {} : { Origin: init.origin ?? SITE }) },
     body: init.body,
   });
 

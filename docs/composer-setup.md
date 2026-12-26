@@ -8,7 +8,7 @@ Until this is done, the composer keeps working with a pasted token.
 GitHub → Settings → Developer settings → GitHub Apps → **New GitHub App**
 
 - Name: anything unique, e.g. `lzadhito-composer`
-- Homepage URL: `https://lzadhito.github.io`
+- Homepage URL: `https://blog.lzadhito.com`
 - Webhook: **untick Active**
 - Repository permissions → **Contents: Read and write**
 - Where can this app be installed: **Only on this account**
@@ -72,7 +72,7 @@ before this existed don't know their version, so they ask once.
 - The access token expires after 8 hours and is renewed automatically, so a leaked one is short-lived.
   The renewal token is single-use and rotates; if you sign in on two devices, whichever renews second
   may be signed out and just needs to sign in again.
-- The Worker forwards fixed GitHub endpoints and accepts only your origin and your Client ID. Its one
+- The Worker forwards fixed GitHub endpoints and accepts only your site origins (`ALLOWED_ORIGINS` in `wrangler.toml`) and your Client ID. Its one
   secret, the client secret, is used only by `/refresh` and is never sent to the browser.
 - A token you paste by hand is never renewed.
 - Revoke any time: GitHub → Settings → Applications → Authorized GitHub Apps.
