@@ -13,7 +13,7 @@ const publishMock = vi.fn(async (_s: unknown, d: Draft): Promise<Draft> => ({
 const unpublishMock = vi.fn(async (_s: unknown, d: Draft): Promise<Draft> => ({ ...d, published: false, pending: undefined }));
 type RP = { slug: string; title: string; pubDate?: string; oid: string; protected?: boolean };
 const rp = (slug: string, over: Partial<RP> = {}): RP => ({ slug, title: slug, oid: `oid-${slug}`, ...over });
-const listRemotePostsMock = vi.fn(async () => [] as RP[]);
+const listRemotePostsMock = vi.fn(async (_s: unknown) => [] as RP[]);
 const fetchPostMock = vi.fn(async (_s: unknown, slug: string): Promise<Draft> => ({
   id: `remote-${slug}`,
   title: slug,
