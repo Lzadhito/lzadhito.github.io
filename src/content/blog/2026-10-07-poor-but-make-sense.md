@@ -2,6 +2,7 @@
 title: "Poor but Make Sense"
 pubDate: "2026-10-07T10:17:56.352Z"
 updatedDate: "2026-10-07T10:33:21.134Z"
+topic: "Money and work"
 ---
 
 Boomers who can't retire, millennials who commit to decades of mortgage, gen z who owns nothing. All of them seems to be doing poor financial decisions, but it might be the most reasonable for each of them.

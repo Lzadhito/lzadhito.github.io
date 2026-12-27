@@ -1,0 +1,22 @@
+---
+// A post's title, with a lock after its last word when it is password protected.
+const { title, locked } = Astro.props;
+const [, head, tail] = title.match(/^(.*?)(\S*)$/s)!;
+---
+
+{
+  locked ? (
+    <>
+      {head}
+      <span style="white-space:nowrap">
+        {tail}
+        <svg width=".72em" height=".72em" viewBox="0 0 16 16" role="img" aria-label="Password protected" style="display:inline-block;margin-left:.3em;opacity:.7">
+          <rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor" />
+          <path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6" />
+        </svg>
+      </span>
+    </>
+  ) : (
+    title
+  )
+}

@@ -1,13 +1,223 @@
 ---
+import { getCollection } from "astro:content";
+import ForestDefs from "../components/ForestDefs.astro";
+import Grove from "../components/Grove.astro";
+import PostTitle from "../components/PostTitle.astro";
+import Woods from "../components/Woods.astro";
+import { GROVE_LIMIT, wordCount } from "../lib/forest";
+import { groupByTopic } from "../lib/topics";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PostList from "../components/PostList.astro";
+
+const groves = groupByTopic(await getCollection("blog"));
+// Desktop keeps every grove in one row; never fewer than four columns, so a lone grove isn't huge.
+const columns = Math.max(4, groves.length);
 ---
 
 <BaseLayout>
-  <div class="flex items-center justify-center flex-col text-center">
-    <h1 class="font-medium pt-8 mb-0!">Laksamana Adhito</h1>
-    <sub class="block pb-4 pt-2 text-neutral-500">Dito (dit·to, /'didō/)</sub>
-    <p class="text-base">I'm still working on my portfolio. Meanwhile, I'm writing what I've learned here. Please, be my guest.</p>
+  <ForestDefs />
+  <div class="intro">
+    <h1>Laksamana Adhito</h1>
+    <p class="pron">Dito (dit·to, /'didō/)</p>
+    <p class="hello">I'm still working on my portfolio. Meanwhile, I'm writing what I've learned here. Please, be my guest.</p>
   </div>
-  <PostList limit={5} heading />
+
+  <div class="scene" style={`--columns:${columns}`}>
+    <Woods class="behind" />
+    <div class="groves">
+      {
+        groves.map(({ name, posts }) => (
+          <section class="column">
+            <div class="stage">
+              <Woods class="local" />
+              <Grove posts={posts} class="trees" />
+            </div>
+            <div class="floor">
+              <h2>{name}</h2>
+              <ul>
+                {posts.slice(0, GROVE_LIMIT).map((post) => (
+                  <li>
+                    <a href={`/blog/${post.id}/`}>
+                      <PostTitle title={post.data.title} locked={post.data.protected} />
+                    </a>
+                    <small>{post.data.protected ? "cabin, password needed" : `${wordCount(post.body)} words`}</small>
+                  </li>
+                ))}
+              </ul>
+              {posts.length > GROVE_LIMIT && (
+                <a class="more" href="/blog/">
+                  All posts →
+                </a>
+              )}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="key">
+    <p>Each tree is a post. The longer the post, the taller it stands. Cabins are locked posts.</p>
+  </div>
 </BaseLayout>
+
+<style>
+  .intro,
+  .key p {
+    width: min(1240px, 100% - 48px);
+    margin: 0 auto;
+  }
+  .intro {
+    position: relative;
+    z-index: 1;
+    padding-top: 28px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 64px;
+    font-weight: 750;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+  p {
+    margin: 0;
+  }
+  .pron {
+    margin-top: 6px;
+    color: var(--muted);
+  }
+  .hello {
+    max-width: 27em;
+    margin-top: 16px;
+    font-size: 20px;
+  }
+  .scene {
+    position: relative;
+    container-type: inline-size;
+    margin-top: -24px;
+  }
+  /* One woods behind the whole row, as tall as a grove plus a little hidden under the floor. */
+  .scene > :global(.behind) {
+    bottom: auto;
+    height: calc(min(1240px, 100cqw - 48px) / var(--columns) * 1.28 + 24px);
+  }
+  .groves {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    width: min(1240px, 100% - 48px);
+    margin: 0 auto;
+    padding-top: 0;
+  }
+  .column {
+    display: flex;
+    flex-direction: column;
+  }
+  .stage {
+    position: relative;
+  }
+  .stage > :global(.local) {
+    display: none;
+  }
+  .floor {
+    flex: 1;
+    position: relative;
+    padding: 26px 24px 40px;
+    background: var(--floor);
+    color: var(--on-floor);
+  }
+  h2 {
+    margin: 0 0 14px;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--on-floor);
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    padding: 9px 0;
+    line-height: 1.3;
+  }
+  a {
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  small,
+  .more {
+    display: block;
+    margin-top: 3px;
+    font-size: 15px;
+    color: var(--on-floor-muted);
+  }
+  .key {
+    position: relative;
+    padding: 8px 0 24px;
+    background: var(--floor);
+    color: var(--on-floor-muted);
+    font-size: 16px;
+  }
+  /* The floor runs to both edges of the screen. */
+  @media (min-width: 701px) {
+    .floor {
+      box-shadow: 0 0 0 100vmax var(--floor);
+      clip-path: inset(0 -100vmax 0 0);
+    }
+    .column:first-child .floor {
+      clip-path: inset(0 -100vmax);
+    }
+  }
+  /* Tablets: the row stays, so tighten it up. */
+  @media (min-width: 701px) and (max-width: 1000px) {
+    .floor {
+      padding: 20px 12px 32px;
+    }
+    h2 {
+      font-size: 17px;
+    }
+    li {
+      font-size: 15px;
+    }
+    small {
+      font-size: 13px;
+    }
+  }
+  @media (max-width: 700px) {
+    .intro {
+      width: calc(100% - 40px);
+    }
+    h1 {
+      font-size: 40px;
+    }
+    .hello {
+      font-size: 18px;
+    }
+    .scene {
+      margin-top: 0;
+    }
+    .scene > :global(.behind) {
+      display: none;
+    }
+    .stage > :global(.local) {
+      display: block;
+    }
+    .groves {
+      grid-template-columns: minmax(0, 1fr);
+      width: 100%;
+    }
+    .stage :global(.trees) {
+      width: 78%;
+      margin: 0 auto;
+    }
+    .floor {
+      padding: 20px 20px 26px;
+    }
+    .key p {
+      width: calc(100% - 40px);
+    }
+  }
+</style>

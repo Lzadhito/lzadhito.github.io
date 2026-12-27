@@ -344,6 +344,12 @@ describe("fetchPost", () => {
     expect(await toMarkdown(d)).toBe(`---\ntitle: "Hi"\ndescription: "d"\npubDate: "2026-01-01"\nupdatedDate: "2026-09-27T10:00:00.000Z"\n---\n\nBody\n`);
   });
 
+  it("keeps a post's topic through a re-save", async () => {
+    stubBlob(`---\ntitle: "Hi"\npubDate: "2026-01-01"\ntopic: "Money and work"\n---\n\nBody\n`);
+    const d = await fetchPost(settings, "hi");
+    expect(await toMarkdown(d)).toContain('topic: "Money and work"\n');
+  });
+
   it("returns a protected post locked, with no plaintext in `text`", async () => {
     stubBlob(`---\ntitle: "Secret"\npubDate: "2026-01-01"\nprotected: true\n---\n\nv1.c2FsdA==.aXYxMjM0NTY3.Zm9v\n`);
     const d = await fetchPost(settings, "secret");

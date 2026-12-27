@@ -2,6 +2,7 @@
 title: "Choose Your Patience"
 description: "Either you need to be actively patient or you'll be humbled"
 pubDate: "Dec 05 2025"
+topic: "People and patience"
 ---
 
 Let me start with the quotes from Imam Syafi
