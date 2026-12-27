@@ -1,0 +1,31 @@
+---
+// The two pale layers of trees behind a grove. Fills its positioned parent; needs <ForestDefs /> on the page.
+import { BACKGROUND_WIDTH } from "../lib/forest";
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={["woods", className]} aria-hidden="true">
+  <svg class="far" viewBox={`0 0 ${BACKGROUND_WIDTH} 420`} preserveAspectRatio="xMidYMax slice"><use href="#forest-far"></use></svg>
+  <svg class="near" viewBox={`0 0 ${BACKGROUND_WIDTH} 330`} preserveAspectRatio="xMidYMax slice"><use href="#forest-near"></use></svg>
+</div>
+
+<style>
+  .woods {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  svg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+  }
+  .far {
+    height: 106%;
+  }
+  .near {
+    height: 83%;
+  }
+</style>

@@ -3,6 +3,7 @@ title: 'Journaling Books'
 description: 'sets to the journey of summarizing readings by journaling takeaways'
 pubDate: 'Nov 05 2025'
 updatedDate: 'Nov 06 2025'
+topic: "Learning and time"
 ---
 
 For me, reading is a difficult task. I've been living with video games, videos, and audios for my entire life. I've been playing video games since kindergarten even somehow I managed to learned life lesosns from video games, youtube videos, or movies. Eventhough, I'm always having self-dialogue while in transport to reflect what was happened or to internalize the learned lesson to expand on a new knowledge.
