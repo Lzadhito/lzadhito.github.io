@@ -1,5 +1,4 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-// @ts-expect-error plain JS worker
 import worker from "../../../worker/index.js";
 
 const SITE = "https://blog.lzadhito.com";
