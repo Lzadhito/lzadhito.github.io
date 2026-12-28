@@ -1,7 +1,6 @@
 ---
 title: "Businessmen mentality"
 pubDate: "2026-10-28T15:53:47.981Z"
-topic: "Money and work"
 ---
 
 So I've met two very rich businessman this month. Both of them have the same value. Both of them do not think about other business when they're gone business not working, in simple term a plan B. 

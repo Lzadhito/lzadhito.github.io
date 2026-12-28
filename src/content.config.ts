@@ -1,7 +1,6 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
-import { TOPICS } from "./lib/topics";
 
 const blog = defineCollection({
   // Load Markdown and MDX files in the `src/content/blog/` directory.
@@ -18,9 +17,6 @@ const blog = defineCollection({
       // When true, the post's body is an encrypted blob (see src/lib/postCrypto.ts), not
       // markdown — the title/description above stay public, only the body is locked.
       protected: z.boolean().optional(),
-      // The grove the post stands in on the home page. Optional because the composer doesn't write it:
-      // without one the post goes to "Notes".
-      topic: z.enum(TOPICS).optional(),
     }),
 });
 

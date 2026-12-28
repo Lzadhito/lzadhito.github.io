@@ -2,7 +2,6 @@
 title: "Talk to Them, Even If You Can’t Sign"
 pubDate: "2026-11-17T10:33:29.881Z"
 updatedDate: "2026-11-17T12:14:08.583Z"
-topic: "People and patience"
 ---
 
 I befriended deaf people this month. It was a whole new world that I my foot every stepepd, made me realize such a grateful life I ever had in my life. For the life they lived with the struggles, what they've been through compared to my traumas, problems, even the time when I felt I was the most tormented, its not even close (admit it, each of us been there 😂).

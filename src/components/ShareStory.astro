@@ -14,7 +14,7 @@ const { title, description, body, date, url, siteName, domain } = Astro.props;
 
 <button
   type="button"
-  class="share-story-trigger inline-flex items-center justify-center w-9 h-9 rounded-full transition-colors shrink-0"
+  class="share-story-trigger inline-flex items-center justify-center w-9 h-9 rounded-full text-gray-500 hover:text-gray-800 hover:bg-black/5 transition-colors shrink-0"
   data-title={title}
   data-description={description ?? ""}
   data-body={body ?? ""}
@@ -243,13 +243,6 @@ const { title, description, body, date, url, siteName, domain } = Astro.props;
 </script>
 
 <style>
-  .share-story-trigger {
-    color: var(--muted);
-  }
-  .share-story-trigger:hover {
-    color: var(--ink);
-    background: color-mix(in srgb, var(--ink) 8%, transparent);
-  }
   .share-story-dialog {
     box-sizing: border-box;
     width: min(380px, calc(100vw - 2rem));
@@ -260,7 +253,7 @@ const { title, description, body, date, url, siteName, domain } = Astro.props;
     border-radius: 1.1rem;
     box-shadow: var(--box-shadow);
     color: rgb(var(--gray-dark));
-    background: var(--surface);
+    background: #fff;
     flex-direction: column;
     overflow: hidden;
   }
@@ -350,16 +343,17 @@ const { title, description, body, date, url, siteName, domain } = Astro.props;
     width: 100%;
     padding: 0.7rem 1rem;
     border-radius: 0.6rem;
-    border: 1px solid var(--accent);
-    background: var(--accent);
-    color: var(--on-accent);
+    border: 1px solid #2f6b00;
+    background: #2f6b00;
+    color: #f8fdef;
     font: inherit;
     font-size: 0.92rem;
     font-weight: 600;
     cursor: pointer;
   }
   .share-story-share:active {
-    filter: brightness(0.85);
+    background: #1f4d00;
+    border-color: #1f4d00;
   }
   .share-story-share:disabled {
     opacity: 0.6;
@@ -377,7 +371,7 @@ const { title, description, body, date, url, siteName, domain } = Astro.props;
     margin: 0.4rem 0 0;
     min-height: 1em;
     font-size: 0.78rem;
-    color: var(--accent);
+    color: #2f6b00;
   }
   .share-story-copy {
     flex: 0 0 auto;

@@ -1,103 +1,69 @@
 @import "tailwindcss";
 
 @theme {
-  --color-base-100: var(--bg);
-  --color-base-200: var(--line);
-  --color-base-content: var(--ink);
+  --color-base-100: oklch(98.71% 0.02 123.72);
+  --color-base-200: oklch(91.8% 0.018 123.72);
+  --color-base-content: oklch(19.742% 0.004 123.72);
+}
+
+html {
+  background-color: var(--color-base-100);
+  color: var(--color-base-content);
 }
 
 /*
-  Forest palette. Light by default, dark when the device prefers it, so nothing flashes on load.
-
-  The element styles below started from Bear Blog's default CSS.
+  The CSS in this style tag is based off of Bear Blog's default CSS.
   https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
   License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
  */
 
 :root {
-  color-scheme: light dark;
-
-  --bg: #e6efd6;
-  --surface: #f4f9ea;
-  --ink: #14291b;
-  --muted: #4b6350;
-  --line: #c6d9b4;
-  --on-accent: #f8fdef;
-  --error: #a3271b;
-
-  --trees-far: #c6d9b4;
-  --trees-near: #a3c08f;
-  --pine-lit: #2f6d3c;
-  --pine-shade: #1c4c2b;
-  --trunk: #4b3524;
-  --floor: #12331f;
-  --on-floor: #eef5e2;
-  --on-floor-muted: #a5c0a5;
-  --wall: #a8683a;
-  --wall-shade: #8a5230;
-  --roof: #3b2519;
-  --window: #ffce4a;
-
-  --accent: #2f6b00;
-  --accent-dark: #2f6b00;
-  --black: 20, 41, 27;
-  --gray: 75, 99, 80;
-  --gray-light: 198, 217, 180;
-  --gray-dark: 20, 41, 27;
-  --box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2), 0 16px 32px rgba(0, 0, 0, 0.3);
+  --accent: #22e148;
+  --accent-dark: #008a37;
+  --black: 15, 18, 25;
+  --gray: 96, 115, 159;
+  --gray-light: 225, 230, 217;
+  --gray-dark: 34, 41, 57;
+  --gray-gradient: rgba(var(--gray-light), 50%), #fff;
+  --box-shadow: 0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%), 0 16px 32px rgba(var(--gray), 33%);
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0c1f18;
-    --surface: #14291f;
-    --ink: #e8f2e0;
-    --muted: #9db8a3;
-    --line: #2c4a38;
-    --on-accent: #0c1f18;
-    --error: #ff9d8f;
-
-    --trees-far: #12291f;
-    --trees-near: #183629;
-    --pine-lit: #2f6a43;
-    --pine-shade: #214f33;
-    --trunk: #2b2018;
-    --floor: #07140e;
-    --wall: #6d4428;
-    --wall-shade: #54341f;
-    --roof: #1e130d;
-
-    --accent: #8ccb6a;
-    --accent-dark: #8ccb6a;
-    --black: 232, 242, 224;
-    --gray: 157, 184, 163;
-    --gray-light: 44, 74, 56;
-    --gray-dark: 232, 242, 224;
-  }
+@font-face {
+  font-family: "Atkinson";
+  src: url("/fonts/atkinson-regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
-
-html {
-  background-color: var(--bg);
-  color: var(--ink);
+@font-face {
+  font-family: "Atkinson";
+  src: url("/fonts/atkinson-bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }
-
+@font-face {
+  font-family: "Atkinson";
+  src: url("/fonts/atkinson-medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
 body {
-  font-family: "Hanken Grotesk Variable", system-ui, sans-serif;
+  font-family: "Atkinson", sans-serif;
   margin: 0;
   padding: 0;
   text-align: left;
   word-wrap: break-word;
   overflow-wrap: break-word;
-  overflow-x: clip;
-  color: var(--ink);
-  font-size: 18px;
-  line-height: 1.55;
+  color: rgb(var(--gray-dark));
+  font-size: 20px;
+  line-height: 1.7;
 }
-a:focus-visible,
-button:focus-visible,
-input:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+main {
+  width: 720px;
+  max-width: calc(100% - 2em);
+  margin: auto;
+  padding: 3em 1em;
 }
 h1,
 h2,
@@ -179,6 +145,15 @@ hr {
 }
 ol {
   list-style: decimal;
+}
+
+@media (max-width: 720px) {
+  body {
+    font-size: 18px;
+  }
+  main {
+    padding: 1em;
+  }
 }
 
 .sr-only {

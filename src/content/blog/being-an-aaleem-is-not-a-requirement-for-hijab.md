@@ -2,7 +2,6 @@
 title: 'Being An Aaleem Is Not The Requirement To Use Hijab'
 description: "there's something wrong with the muslim standards, at least in social media."
 pubDate: 'Dec 16 2025'
-topic: "Faith and character"
 ---
 
 Let's start with appreciation to women who use hijabs. It is notoriously hard decision to use it consistently, especially if your surrounding aren't using one. Regardless your hijab style, I know how far you've progressed and its always one of the beautiful moment on every woman. Not only the woman itself, your surrounding might also too felt the same. I remember how I moved when my wife told me the story when she decide that she'll use it permanently. So let's keep fight on your struggle Allah will always and always help you through it. Moreover, this post is not for you, this is for people who said "don't use hijab if you aren't ready!" and to move the mind of people who said "how shameful that hijab woman who done X Y Z".
