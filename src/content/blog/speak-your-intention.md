@@ -2,7 +2,6 @@
 title: "Tell your intention"
 description: "While telling your intention might damage your deed, sometimes it could help you to build it more firmly."
 pubDate: "Nov 10 2025"
-topic: "Faith and character"
 ---
 
 Have you ever stopped yourself from giving lesson about your good deed because you afraid that you might want to show off? It feels safer to keep it to yourself, right?

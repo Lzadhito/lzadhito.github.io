@@ -4,27 +4,5 @@ import PostList from "../../components/PostList.astro";
 ---
 
 <BaseLayout>
-  <div class="archive">
-    <h1>By date</h1>
-    <PostList />
-  </div>
+  <PostList grouped />
 </BaseLayout>
-
-<style>
-  .archive {
-    width: min(660px, 100% - 40px);
-    margin: 0 auto;
-    padding: 1.5rem 0 4rem;
-  }
-  h1 {
-    margin: 0;
-    font-size: 50px;
-    font-weight: 750;
-    letter-spacing: -0.025em;
-  }
-  @media (max-width: 700px) {
-    h1 {
-      font-size: 40px;
-    }
-  }
-</style>
