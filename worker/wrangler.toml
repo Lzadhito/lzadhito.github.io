@@ -1,3 +1,4 @@
+# Deployed by Cloudflare Workers Builds on every push to master (root directory: worker).
 name = "lzadhito-github-auth"
 main = "index.js"
 compatibility_date = "2026-01-01"
